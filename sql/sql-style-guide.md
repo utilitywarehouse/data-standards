@@ -1,3 +1,6 @@
+# SQL Style Guide
+Scope: formatting, naming, and join/logic conventions for general-purpose SQL (BigQuery and otherwise). For cross-language naming rules (casing, abbreviations, one-spelling-per-concept) see [../general/naming-conventions.md](../general/naming-conventions.md). For warehouse-specific depth (Dataform `.sqlx` config blocks, Medallion layering, incremental/SCD patterns), see the `dataform-sql` skill in the `data-skills` repository; this guide intentionally stays general rather than duplicating that detail.
+
 # Contents
 - [General Formatting](#general-formatting)
     - [Case](#case)
@@ -125,7 +128,7 @@ LEFT JOIN `uw.customer.orders` AS ord
 
 ## Meaningful Aliases
 
-Avoid single-letter aliases (`u`, `o`, `p`). Use abbreviations that are recognizable (`users` becomes `usr`, `orders` becomes `ord`). Avoid anything cryptic or needless shortened to the point of obscurity.
+Avoid single-letter aliases (`u`, `o`, `p`). Use abbreviations that are recognizable and at least three characters (`users` becomes `usr`, `orders` becomes `ord`). Avoid anything cryptic or needlessly shortened to the point of obscurity.
 
 ## Naming for Data Type
 
@@ -157,11 +160,11 @@ LEFT JOIN `uw.customer.orders` AS ord
 
 - **Always** prefer Common Table Expressions (CTEs) over nested subqueries. CTEs read top-to-bottom like a story; subqueries read inside-out.
 - Use CTEs to "import", clean and transform your data before the final `SELECT`.
-- Separate the cleaning and transformation from any business logic being codified in SQL. [Further guidance](https://wiki.uw.systems/posts/data-model-best-practice-l7piqs0t).
+- Separate the cleaning and transformation from any business logic being codified in SQL.
 
 # Things to Avoid
 
-1. **Avoid** `SELECT *`: Always explicitly list columns. It protects downstream models and consumers from schema changes. This also works to keep costs down in BigQuery.
+1. **Avoid** `SELECT *` from a table: always explicitly list columns. It protects downstream models and consumers from schema changes, and keeps costs down in BigQuery. `SELECT *` from a CTE defined earlier in the same query is fine, since that CTE's column list is already explicit.
 1. **Avoid Positional References**: Never use `GROUP BY 1, 2`. If you change column order, your logic breaks silently. Repeat the column names or aliases.
 1. **No "Smart" Formatting**: Avoid "river" formatting (aligning all `=` signs vertically). It looks nice until you change one field name and have to re-indent 20 lines.
 1. **Avoid** leaving any unnecessary blank lines at the start or end of files. A single trailing blank line is good.
