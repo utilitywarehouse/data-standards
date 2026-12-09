@@ -11,4 +11,4 @@ This is the "how do we write code" repo. It's deliberately generic. The deeper, 
   - [Git and Collaboration](general/git-and-collaboration.md): branches, commits, pull requests
 - 🐍 [Python Style Guide](python/python-style-guide.md)
 - 🐹 [Go Style Guide](go/go-style-guide.md)
-- 📒 [SQL Style Guide](sql/sql-style-guide.md)
+- 📒 SQL: there's no local SQL style guide here. The `dataform-sql` skill in the [data-skills](https://github.com/utilitywarehouse/data-skills) repo is the single source of truth for BigQuery/Dataform SQL standards, and supersedes anything that used to live in this repo.
